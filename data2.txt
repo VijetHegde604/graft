@@ -1,0 +1,38 @@
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"path/filepath"
+)
+
+func check(e error) {
+	if e != nil {
+		panic(e)
+	}
+}
+
+func main() {
+	fmt.Printf("graft - a diff tool\n\n")
+
+	pwd, err := os.Getwd()
+	check(err)
+
+	path := filepath.Join(pwd, "data.txt")
+
+	file, err := os.Open(path)
+	check(err)
+	defer file.Close()
+
+	scanner := bufio.NewScanner(file)
+	line_num := 0
+	for scanner.Scan() {
+		line := scanner.Text()
+		line_num++
+		fmt.Printf("%d  %s\n", line_num, line)
+	}
+
+	err = scanner.Err()
+	check(err)
+}
